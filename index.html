@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasty Tiffin Center with Cart</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fffaf5;
+      color: #222;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 3rem;
+      color: #9b1c1c;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .section-title p {
+      font-size: 1.15rem;
+      color: #666;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #ff7a00, #ff3c00);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 60, 0, 0.25);
+      transition: all 0.35s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 30px rgba(255, 60, 0, 0.35);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      width: 100%;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(139, 0, 0, 0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      position: relative;
+      transition: 0.3s ease;
+    }
+
+    .nav-links li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 3px;
+      background: #ffd700;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+      color: #ffd700;
+    }
+
+    .nav-links li a:hover::after {
+      width: 100%;
+    }
+
+    .cart-badge {
+      background: #ffd700;
+      color: #8b0000;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(139, 0, 0, 0.55)),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80")
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      color: #fff;
+      animation: fadeUp 1s ease;
+    }
+
+    .hero-content h1 {
+      font-size: 4.2rem;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      color: #f8f8f8;
+    }
+
+    .about {
+      background: linear-gradient(to right, #fff8f0, #fff2e8);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      color: #9b1c1c;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      font-size: 1.08rem;
+      color: #444;
+      margin-bottom: 15px;
+    }
+
+    .about-boxes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .about-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s ease;
+      border: 2px solid transparent;
+    }
+
+    .about-box:hover {
+      transform: translateY(-8px);
+      border-color: #ff9c3f;
+    }
+
+    .about-box h4 {
+      font-size: 1.25rem;
+      color: #ff5a00;
+      margin-bottom: 10px;
+    }
+
+    .menu {
+      background: #fff;
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: linear-gradient(145deg, #ffffff, #fff3e6);
+      padding: 28px;
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s ease;
+      border: 2px solid transparent;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: #ff8c1a;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .menu-card h3 {
+      font-size: 1.5rem;
+      color: #9b1c1c;
+      margin-bottom: 10px;
+    }
+
+    .menu-card p {
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .menu-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      display: inline-block;
+      background: #fff;
+      color: #ff3c00;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 30px;
+      box-shadow: 0 6px 14px rgba(255, 60, 0, 0.15);
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, #8b0000, #c62828);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .add-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #a00000, #d32f2f);
+    }
+
+    .cart-box {
+      position: sticky;
+      top: 100px;
+      background: #fff8f0;
+      border: 2px solid #ffd7b8;
+      padding: 25px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .cart-box h3 {
+      color: #9b1c1c;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    .cart-items {
+      list-style: none;
+      margin-bottom: 20px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .cart-items li {
+      background: #fff;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .cart-item-name {
+      font-weight: 700;
+      color: #333;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-price {
+      color: #ff3c00;
+      font-weight: 800;
+    }
+
+    .cart-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: #8b0000;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: #ff3c00;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .cart-total {
+      border-top: 2px dashed #ffb88a;
+      padding-top: 15px;
+      margin-top: 10px;
+    }
+
+    .cart-total p {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .empty-cart {
+      color: #777;
+      font-style: italic;
+    }
+
+    .offers {
+      background: linear-gradient(135deg, #fff4e8, #ffe4cf);
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .offer-card {
+      background: #fff;
+      padding: 35px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+    }
+
+    .offer-card h3 {
+      font-size: 1.5rem;
+      color: #9b1c1c;
+      margin-bottom: 14px;
+    }
+
+    .gallery {
+      background: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .gallery-item {
+      height: 220px;
+      border-radius: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff7a00, #ff3c00);
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 14px 30px rgba(255, 60, 0, 0.22);
+      transition: all 0.35s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.04) rotate(1deg);
+    }
+
+    .contact {
+      background: linear-gradient(to right, #fff8f0, #fff2e8);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+      background: #fff;
+      padding: 35px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-info h3 {
+      font-size: 1.4rem;
+      color: #9b1c1c;
+      margin-bottom: 8px;
+      margin-top: 10px;
+    }
+
+    .contact-info p {
+      color: #444;
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+    }
+
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 15px 18px;
+      border: 2px solid #ffd7b8;
+      border-radius: 14px;
+      outline: none;
+      font-size: 1rem;
+      transition: 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #ff7a00;
+      box-shadow: 0 0 0 5px rgba(255, 122, 0, 0.08);
+    }
+
+    footer {
+      background: #7a0000;
+      color: #fff;
+      text-align: center;
+      padding: 22px;
+      font-size: 1rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-content h1 {
+        font-size: 3.3rem;
+      }
+
+      .menu-layout,
+      .about-content,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid,
+      .offers-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cart-box {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .logo {
+        font-size: 1.6rem;
+        text-align: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.2rem;
+      }
+
+      .menu-grid,
+      .offers-grid,
+      .gallery-grid,
+      .about-boxes {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        height: 180px;
+        font-size: 1.2rem;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .menu-card,
+      .offer-card,
+      .about-box,
+      .contact-box,
+      .cart-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">🍱 Tasty Tiffin Center</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="cart-badge">🛒 Cart: <span id="cart-count">0</span></div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Fresh, Healthy & Homemade Tiffins</h1>
+      <p>Delicious breakfast, lunch, and dinner served with love every day.</p>
+      <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Our Tiffin Center</h2>
+        <p>Healthy food, affordable price, and quick delivery.</p>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>Why Choose Us?</h3>
+          <p>
+            Tasty Tiffin Center provides fresh and hygienic homemade meals for students, office workers,
+            and families. We focus on quality ingredients, balanced nutrition, and authentic taste.
+          </p>
+          <p>
+            Our tiffin services include breakfast, lunch, snacks, and dinner at affordable prices.
+            We also offer weekly and monthly subscription plans.
+          </p>
+        </div>
+        <div class="about-boxes">
+          <div class="about-box">
+            <h4>🍲 Fresh Food</h4>
+            <p>Prepared daily with quality ingredients.</p>
+          </div>
+          <div class="about-box">
+            <h4>🚚 Fast Delivery</h4>
+            <p>Quick and reliable doorstep delivery.</p>
+          </div>
+          <div class="about-box">
+            <h4>💰 Affordable</h4>
+            <p>Budget-friendly meal plans for everyone.</p>
+          </div>
+          <div class="about-box">
+            <h4>❤️ Homemade Taste</h4>
+            <p>Authentic and delicious flavors every day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu + Cart -->
+  <section class="menu section" id="menu">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Special Menu</h2>
+        <p>Select your favorite items and add them to cart</p>
+      </div>
+
+      <div class="menu-layout">
+        <!-- Menu Items -->
+        <div class="menu-grid">
+          <div class="menu-card">
+            <h3>🥞 Breakfast Combo</h3>
+            <p>Idli, Dosa, Upma, Chutney, Tea</p>
+            <div class="menu-footer">
+              <span class="price">₹80</span>
+              <button class="add-btn" onclick="addToCart('Breakfast Combo', 80)">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <h3>🍛 Lunch Special</h3>
+            <p>Rice, Dal, Curry, Roti, Salad, Pickle</p>
+            <div class="menu-footer">
+              <span class="price">₹120</span>
+              <button class="add-btn" onclick="addToCart('Lunch Special', 120)">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <h3>🥘 Dinner Combo</h3>
+            <p>Chapati, Paneer Curry, Rice, Sweet</p>
+            <div class="menu-footer">
+              <span class="price">₹140</span>
+              <button class="add-btn" onclick="addToCart('Dinner Combo', 140)">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <h3>☕ Evening Snacks</h3>
+            <p>Samosa, Pakoda, Tea, Sandwich</p>
+            <div class="menu-footer">
+              <span class="price">₹70</span>
+              <button class="add-btn" onclick="addToCart('Evening Snacks', 70)">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <h3>🥗 Healthy Tiffin</h3>
+            <p>Brown Rice, Veg Curry, Sprouts, Curd</p>
+            <div class="menu-footer">
+              <span class="price">₹150</span>
+              <button class="add-btn" onclick="addToCart('Healthy Tiffin', 150)">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <h3>🍱 Monthly Plan</h3>
+            <p>Breakfast + Lunch + Dinner (30 Days)</p>
+            <div class="menu-footer">
+              <span class="price">₹3500</span>
+              <button class="add-btn" onclick="addToCart('Monthly Plan', 3500)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart -->
+        <div class="cart-box">
+          <h3>🛒 Your Cart</h3>
+          <ul id="cart-items" class="cart-items">
+            <li class="empty-cart">Your cart is empty</li>
+          </ul>
+
+          <div class="cart-total">
+            <p>Total Items: <span id="total-items">0</span></p>
+            <p>Total Price: ₹<span id="total-price">0</span></p>
+            <button class="btn checkout-btn" onclick="checkout()">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section class="offers section" id="offers">
+    <div class="container">
+      <div class="section-title">
+        <h2>Special Offers</h2>
+        <p>Grab exciting discounts today!</p>
+      </div>
+      <div class="offers-grid">
+        <div class="offer-card">
+          <h3>🎉 Student Offer</h3>
+          <p>Get 15% OFF on monthly tiffin plans for students.</p>
+        </div>
+        <div class="offer-card">
+          <h3>👨‍👩‍👧 Family Combo</h3>
+          <p>Order for 4 members and get free dessert.</p>
+        </div>
+        <div class="offer-card">
+          <h3>🚚 Free Delivery</h3>
+          <p>Free delivery on orders above ₹300.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery section" id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>Food Gallery</h2>
+        <p>Our delicious meals and combos</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">🍛 Lunch Meal</div>
+        <div class="gallery-item">🥞 Breakfast Plate</div>
+        <div class="gallery-item">🍱 Tiffin Box</div>
+        <div class="gallery-item">☕ Snacks Combo</div>
+        <div class="gallery-item">🥘 Dinner Special</div>
+        <div class="gallery-item">🥗 Healthy Meal</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Order your favorite tiffin now!</p>
+      </div>
+      <div class="contact-box">
+        <div class="contact-info">
+          <h3>📍 Address</h3>
+          <p>123 Food Street, City Center</p>
+          <h3>📞 Phone</h3>
+          <p>+91 98765 43210</p>
+          <h3>📧 Email</h3>
+          <p>tastytiffin@gmail.com</p>
+        </div>
+        <div class="contact-form">
+          <form>
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Your Message" rows="5"></textarea>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Tasty Tiffin Center | Designed for Web Development Project</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          name: name,
+          price: price,
+          quantity: 1
+        });
+      }
+
+      updateCart();
+    }
+
+    function increaseQty(index) {
+      cart[index].quantity += 1;
+      updateCart();
+    }
+
+    function decreaseQty(index) {
+      if (cart[index].quantity > 1) {
+        cart[index].quantity -= 1;
+      } else {
+        cart.splice(index, 1);
+      }
+      updateCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cart-items");
+      const totalItems = document.getElementById("total-items");
+      const totalPrice = document.getElementById("total-price");
+      const cartCount = document.getElementById("cart-count");
+
+      cartItems.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<li class="empty-cart">Your cart is empty</li>';
+      }
+
+      let itemCount = 0;
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        itemCount += item.quantity;
+        total += item.price * item.quantity;
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div class="cart-item-top">
+            <span class="cart-item-name">${item.name}</span>
+            <span class="cart-item-price">₹${item.price * item.quantity}</span>
+          </div>
+          <div class="cart-controls">
+            <div class="qty-box">
+              <button class="qty-btn" onclick="decreaseQty(${index})">-</button>
+              <span>${item.quantity}</span>
+              <button class="qty-btn" onclick="increaseQty(${index})">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+        cartItems.appendChild(li);
+      });
+
+      totalItems.textContent = itemCount;
+      totalPrice.textContent = total;
+      cartCount.textContent = itemCount;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+      } else {
+        alert("Order placed successfully! Total: ₹" + document.getElementById("total-price").textContent);
+        cart = [];
+        updateCart();
+      }
+    }
+  </script>
+
+</body>
+</html>
